@@ -11,12 +11,15 @@ import {
 } from "@/components/ui/Select";
 import { Input } from "@/components/ui/Input";
 
+export interface ParcelFilters {
+  status: string | null;
+  search: string | null;
+  searchBy: string | null;
+}
+
 interface FiltersBarProps {
-  onFilterChange: (filters: {
-    status: string | null;
-    search: string | null;
-    searchBy: string | null;
-  }) => void;
+  onFilterChange: (filters: ParcelFilters) => void;
+  initialFilters?: ParcelFilters;
 }
 
 // value = the real sale.order.delivery_state key the backend expects;
@@ -51,10 +54,10 @@ const SEARCH_BY_OPTIONS = [
   { value: "merchant_ref", label: "Merchant Ref", placeholder: "Search by Merchant Ref" },
 ];
 
-const FiltersBar: React.FC<FiltersBarProps> = ({ onFilterChange }) => {
-  const [statusFilter, setStatusFilter] = useState<string | null>(null);
-  const [searchFilter, setSearchFilter] = useState<string>("");
-  const [searchBy, setSearchBy] = useState<string>("all");
+const FiltersBar: React.FC<FiltersBarProps> = ({ onFilterChange, initialFilters }) => {
+  const [statusFilter, setStatusFilter] = useState<string | null>(initialFilters?.status ?? null);
+  const [searchFilter, setSearchFilter] = useState<string>(initialFilters?.search ?? "");
+  const [searchBy, setSearchBy] = useState<string>(initialFilters?.searchBy ?? "all");
   const searchByParam = searchBy === "all" ? null : searchBy;
   const searchPlaceholder =
     SEARCH_BY_OPTIONS.find((o) => o.value === searchBy)?.placeholder ?? "Search";

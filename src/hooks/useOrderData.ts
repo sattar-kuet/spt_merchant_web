@@ -39,6 +39,21 @@ export interface Order {
   order_type: string;
   order_lines: OrderLine[];
   delivery_state_log: any[]; // You might want to define a more specific type
+  tracking?: OrderTracking;
+}
+
+// Same data as the public /track/<tracking no> page, newest status first.
+export interface TrackingEntry {
+  when: string;
+  message: string;
+  rider_phone: string;
+  rider_tel: string;
+  is_done: boolean;
+}
+
+export interface OrderTracking {
+  tracking_list: TrackingEntry[];
+  active_rider: { name: string; phone: string; tel: string } | false;
 }
 
 interface OrderResponse {

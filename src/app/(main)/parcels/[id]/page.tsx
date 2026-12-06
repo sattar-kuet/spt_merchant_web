@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { useParams, useRouter } from "next/navigation";
 import { useOrderData } from "@/hooks/useOrderData";
 import useDeleteParcel from "@/hooks/useDeleteParcel";
+import ParcelTracking from "./ParcelTracking";
 
 // Helper function to format currency
 const formatCurrency = (amount: number): string => {
@@ -47,6 +48,13 @@ export default function OrderDetail() {
 
   const { data, isLoading, isError, error } = useOrderData(id);
   const deleteParcel = useDeleteParcel(id);
+
+  // Back to exactly where the merchant came from (the parcel list restores
+  // its own page and filters); opened directly, fall back to the list.
+  const handleBack = () => {
+    if (window.history.length > 1) router.back();
+    else router.push("/parcels");
+  };
 
   const handleDelete = () => {
     if (!window.confirm("Are you sure you want to delete this order? This cannot be undone.")) return;
@@ -100,6 +108,9 @@ export default function OrderDetail() {
     <div className="p-5 w-full">
       <div className="flex items-start justify-between">
         <div>
+          <Button variant="outline" size="sm" onClick={handleBack} className="mb-3">
+            ← Back
+          </Button>
           <div className="text-sm text-slate-500">
             Dashboard / Orders / ID : {data.id}
           </div>
@@ -258,6 +269,8 @@ export default function OrderDetail() {
           </div>
         </div>
       </div>
+
+      {data.tracking && <ParcelTracking tracking={data.tracking} />}
     </div>
   );
 }
